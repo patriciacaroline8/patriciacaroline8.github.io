@@ -52,6 +52,13 @@ p+p{margin-top:14px}
 .social-link:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
 .follow{margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
 .follow p{font-size:15px;margin-bottom:16px}
+.cta{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 28px;border-radius:999px;background:var(--gold);color:var(--night);text-decoration:none;font-size:16px;font-weight:500;letter-spacing:.01em;max-width:100%;transition:background .2s ease}
+.cta-btn svg{width:22px;height:22px;flex:none}
+.cta-btn:hover{background:var(--gold-soft)}
+.cta-btn:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+.cta-note{font-size:14px;color:var(--ivory-dim)}
+.cta-note button{background:none;border:0;color:var(--gold-soft);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 footer{text-align:center;padding:0 20px 36px;font-size:13px;color:var(--ivory-dim)}
 footer a{color:var(--gold-soft)}
 </style>
@@ -68,7 +75,11 @@ footer a{color:var(--gold-soft)}
     <h1>Sua candidatura à <em>Mentoria LUA</em> foi recebida!</h1>
     <p class="highlight">Obrigada por dar esse primeiro passo em direção à sua liberdade de escolha.</p>
     <hr class="rule">
-    <p>Vou analisar suas respostas com atenção. Em breve, entrarei em contato para conversarmos sobre os próximos passos.</p>
+    <p>Vou ler suas respostas com atenção. Para darmos o próximo passo, me chama no WhatsApp: a mensagem já está pronta, é só enviar.</p>
+    <div class="cta">
+      <a class="cta-btn" id="wa-cta" href="https://wa.me/557181486448" target="_blank" rel="noopener" data-cta="whatsapp_obrigada_principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.8 21.4l4.8-1.2A9.3 9.3 0 1 0 12 2.6zm0 17a7.7 7.7 0 0 1-3.9-1.1l-.3-.2-2.8.7.8-2.7-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7.9-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.1 3.6c1.5.7 2.1.7 2.9.6a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.2-.2-.2-.4-.3z" fill="currentColor"/></svg><span>Falar com a Patrícia no WhatsApp</span></a>
+      <p class="cta-note" id="wa-note" aria-live="polite">Abrindo o WhatsApp em <span id="wa-count">5</span> segundos. <button type="button" id="wa-stay">Ficar nesta página</button></p>
+    </div>
     <div class="sig">
       <div class="name">Patrícia Caroline</div>
       <div class="brand">Mentoria LUA — Um Plano de Alta</div>
@@ -83,5 +94,32 @@ footer a{color:var(--gold-soft)}
   </section>
 </main>
 <footer><a href="../privacidade.html">Política de Privacidade</a></footer>
+<script>
+(function(){
+  var phone='557181486448';
+  var nome='';
+  try{nome=(new URLSearchParams(location.search).get('nome')||'').trim().split(/\s+/)[0]||''}catch(e){}
+  if(nome){nome=nome.charAt(0).toUpperCase()+nome.slice(1).toLowerCase()}
+  var msg='Oi, Patrícia! '+(nome?'Sou a '+nome+' e acabei':'Acabei')+' de enviar minha aplicação para a Mentoria LUA ✨';
+  var url='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);
+  var links=document.querySelectorAll('a[href^="https://wa.me/'+phone+'"]');
+  for(var i=0;i<links.length;i++){links[i].href=url}
+  var count=5,timer,note=document.getElementById('wa-note'),countEl=document.getElementById('wa-count');
+  function go(){
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:'lua_whatsapp_redirect'});
+    location.href=url;
+  }
+  timer=setInterval(function(){
+    count--;
+    if(count<=0){clearInterval(timer);note.textContent='Se o WhatsApp não abriu, toque no botão acima.';go();}
+    else{countEl.textContent=count}
+  },1000);
+  document.getElementById('wa-stay').addEventListener('click',function(){
+    clearInterval(timer);
+    note.textContent='Tudo bem! Quando quiser, é só tocar no botão acima.';
+  });
+})();
+</script>
 </body>
 </html>
