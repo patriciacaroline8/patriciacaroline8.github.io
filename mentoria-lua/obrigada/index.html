@@ -59,6 +59,14 @@ p+p{margin-top:14px}
 .cta-btn:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
 .cta-note{font-size:14px;color:var(--ivory-dim)}
 .cta-note button{background:none;border:0;color:var(--gold-soft);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.next{margin:0 auto;max-width:540px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;background:rgba(215,189,131,.06)}
+.next-label{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-weight:500;margin-bottom:10px}
+.next p{margin:0;max-width:none}
+.next p+p{margin-top:12px}
+.next b{color:var(--ivory);font-weight:500}
+.save-contact{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:8px 18px;border:1px solid var(--gold-soft);border-radius:999px;color:var(--gold-soft);text-decoration:none;font-size:14px;font-weight:500}
+.save-contact:hover{background:rgba(215,189,131,.1)}
+.save-contact:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
 footer{text-align:center;padding:0 20px 36px;font-size:13px;color:var(--ivory-dim)}
 footer a{color:var(--gold-soft)}
 </style>
@@ -75,10 +83,15 @@ footer a{color:var(--gold-soft)}
     <h1>Sua candidatura à <em>Mentoria LUA</em> foi recebida!</h1>
     <p class="highlight">Obrigada por dar esse primeiro passo em direção à sua liberdade de escolha.</p>
     <hr class="rule">
-    <p>Vou ler suas respostas com atenção. Para darmos o próximo passo, me chama no WhatsApp: a mensagem já está pronta, é só enviar.</p>
+    <div class="next">
+      <div class="next-label">Próximo passo</div>
+      <p>Vou ler suas respostas com atenção e <b>eu mesma vou te chamar no WhatsApp</b>, pelo número <b>(71) 8148-6448</b>, para marcarmos uma conversa rápida e alinharmos juntas se a LUA é para você neste momento.</p>
+      <p>Para a minha mensagem não se perder, salve meu contato e me manda um oi agora: a mensagem já está pronta, é só enviar.</p>
+      <a class="save-contact" href="../patricia-caroline.vcf" download data-cta="salvar_contato_obrigada">+ Salvar meu contato</a>
+    </div>
     <div class="cta">
       <a class="cta-btn" id="wa-cta" href="https://wa.me/557181486448" target="_blank" rel="noopener" data-cta="whatsapp_obrigada_principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.8 21.4l4.8-1.2A9.3 9.3 0 1 0 12 2.6zm0 17a7.7 7.7 0 0 1-3.9-1.1l-.3-.2-2.8.7.8-2.7-.2-.3A7.7 7.7 0 1 1 12 19.6zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7.9-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.6 4.6 0 0 0 1 2.5 10.6 10.6 0 0 0 4.1 3.6c1.5.7 2.1.7 2.9.6a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.2-.2-.2-.4-.3z" fill="currentColor"/></svg><span>Falar com a Patrícia no WhatsApp</span></a>
-      <p class="cta-note" id="wa-note" aria-live="polite">Abrindo o WhatsApp em <span id="wa-count">5</span> segundos. <button type="button" id="wa-stay">Ficar nesta página</button></p>
+      <p class="cta-note" id="wa-note" aria-live="polite">Abrindo o WhatsApp em <span id="wa-count">12</span> segundos. <button type="button" id="wa-stay">Ficar nesta página</button></p>
     </div>
     <div class="sig">
       <div class="name">Patrícia Caroline</div>
@@ -100,11 +113,11 @@ footer a{color:var(--gold-soft)}
   var nome='';
   try{nome=(new URLSearchParams(location.search).get('nome')||'').trim().split(/\s+/)[0]||''}catch(e){}
   if(nome){nome=nome.charAt(0).toUpperCase()+nome.slice(1).toLowerCase()}
-  var msg='Oi, Patrícia! '+(nome?'Sou a '+nome+' e acabei':'Acabei')+' de enviar minha aplicação para a Mentoria LUA ✨';
+  var msg='Oi, Patrícia! '+(nome?'Sou a '+nome+' e acabei':'Acabei')+' de enviar minha aplicação para a Mentoria LUA ✨ Fico no aguardo do seu contato para marcarmos nossa conversa!';
   var url='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);
   var links=document.querySelectorAll('a[href^="https://wa.me/'+phone+'"]');
   for(var i=0;i<links.length;i++){links[i].href=url}
-  var count=5,timer,note=document.getElementById('wa-note'),countEl=document.getElementById('wa-count');
+  var count=12,timer,note=document.getElementById('wa-note'),countEl=document.getElementById('wa-count');
   function go(){
     window.dataLayer=window.dataLayer||[];
     window.dataLayer.push({event:'lua_whatsapp_redirect'});
@@ -115,6 +128,12 @@ footer a{color:var(--gold-soft)}
     if(count<=0){clearInterval(timer);note.textContent='Se o WhatsApp não abriu, toque no botão acima.';go();}
     else{countEl.textContent=count}
   },1000);
+  var sc=document.querySelector('.save-contact');
+  if(sc){sc.addEventListener('click',function(){
+    clearInterval(timer);
+    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'lua_salvar_contato'});
+    note.textContent='Contato salvo? Agora toque no botão acima para me mandar um oi.';
+  });}
   document.getElementById('wa-stay').addEventListener('click',function(){
     clearInterval(timer);
     note.textContent='Tudo bem! Quando quiser, é só tocar no botão acima.';
